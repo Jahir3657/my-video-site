@@ -1,51 +1,89 @@
-<!doctype html>
-<html lang="bn">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131b">
   <title>My Video Hub</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="/">▶ My Video Hub</a>
-  <nav><a href="#library">ভিডিও</a><button id="adminOpen" class="outline">অ্যাডমিন</button></nav>
-</header>
-<main>
-  <section class="hero">
-    <div><p class="eyebrow">আপনার ভিডিও লাইব্রেরি</p><h1>পছন্দের ভিডিও<br><span>এক জায়গায় দেখুন</span></h1>
-    <p class="sub">নতুন ভিডিও খুঁজুন, অনলাইনে দেখুন অথবা ডাউনলোড করুন।</p>
-    <a class="primary" href="#library">ভিডিও দেখুন</a></div>
-    <div class="hero-art"><div class="play">▶</div><span>VIDEO LIBRARY</span></div>
-  </section>
-  <section id="library" class="library">
-    <div class="section-head"><div><p class="eyebrow">COLLECTION</p><h2>সাম্প্রতিক ভিডিও</h2></div><input id="search" placeholder="ভিডিও খুঁজুন..." aria-label="ভিডিও খুঁজুন"></div>
-    <div id="videos" class="grid"><p class="empty">ভিডিও লোড হচ্ছে...</p></div>
-  </section>
-</main>
-<footer>© <span id="year"></span> My Video Hub · শুধুমাত্র আপনার নিজের বা ব্যবহারের অনুমতি আছে এমন ভিডিও প্রকাশ করুন।</footer>
+  <header class="top">
+    <a class="brand" href="/">▶ My Video Hub</a>
+    <nav>
+      <a href="#library">Videos</a>
+      <button id="adminOpen" class="outline">Admin</button>
+    </nav>
+  </header>
 
-<div id="adminModal" class="modal hidden">
-  <div class="panel">
-    <button class="close" id="adminClose" aria-label="বন্ধ করুন">×</button>
-    <p class="eyebrow">PRIVATE AREA</p><h2>অ্যাডমিন প্যানেল</h2>
-    <div id="loginArea">
-      <label>অ্যাডমিন পাসওয়ার্ড<input id="password" type="password" placeholder="পাসওয়ার্ড"></label>
-      <button id="login" class="primary full">লগইন</button>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR VIDEO LIBRARY</p>
+        <h1>Watch Your Favorite Videos <span>All in One Place</span></h1>
+        <p>Discover new videos, watch online or download your favorites.</p>
+        <a class="primary" href="#library">Watch Videos</a>
+      </div>
+      <div class="hero-art">
+        <div class="play">▶</div>
+        <span>VIDEO LIBRARY</span>
+      </div>
+    </section>
+
+    <section id="library" class="library">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">COLLECTION</p>
+          <h2>Recent Videos</h2>
+        </div>
+        <input id="search" placeholder="Search videos...">
+      </div>
+      <div id="videos" class="grid">
+        <p class="empty">Loading videos...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="year"></span> My Video Hub - All rights reserved.
+  </footer>
+
+  <div id="adminModal" class="modal hidden">
+    <div class="panel">
+      <button class="close" id="adminClose" aria-label="Close">×</button>
+      <p class="eyebrow">PRIVATE AREA</p>
+      <h2>Admin Panel</h2>
+      <div id="loginArea">
+        <label>Admin Password
+          <input id="password" type="password" placeholder="Enter password">
+        </label>
+        <button id="login" class="primary full">Login</button>
+      </div>
+      <form id="uploadForm" class="hidden">
+        <label>Video Title
+          <input name="title" required maxlength="100" placeholder="Enter video title">
+        </label>
+        <label>Video Description
+          <textarea name="description" rows="3" maxlength="500" placeholder="Write a short description"></textarea>
+        </label>
+        <label>Video File
+          <input name="video" type="file" accept="video/*" required>
+        </label>
+        <p class="hint">Maximum upload size depends on server settings.</p>
+        <button class="primary full" type="submit">Upload Video</button>
+        <button type="button" id="logout" class="outline full">Logout</button>
+      </form>
+      <p id="status" class="status" role="status"></p>
     </div>
-    <form id="uploadForm" class="hidden">
-      <label>ভিডিওর নাম<input name="title" required maxlength="100" placeholder="যেমন: আমার ভিডিও"></label>
-      <label>ছোট বিবরণ<textarea name="description" rows="3" maxlength="500" placeholder="ভিডিও সম্পর্কে লিখুন"></textarea></label>
-      <label>ভিডিও ফাইল<input name="video" type="file" accept="video/*" required></label>
-      <p class="hint">বড় ভিডিও আপলোডে সময় লাগতে পারে।</p>
-      <button class="primary full" type="submit">ভিডিও আপলোড করুন</button>
-      <button type="button" id="logout" class="outline full">লগআউট</button>
-    </form>
-    <p id="status" class="status" role="status"></p>
   </div>
-</div>
-<div id="playerModal" class="modal hidden">
-  <div class="player-panel"><button class="close" id="playerClose">×</button><video id="player" controls playsinline></video><h3 id="playerTitle"></h3><p id="playerDescription"></p></div>
-</div>
-<script src="/app.js"></script>
-</body></html>
+
+  <div id="playerModal" class="modal hidden">
+    <div class="player-panel">
+      <button class="close" id="playerClose">×</button>
+      <video id="player" controls playsinline></video>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
